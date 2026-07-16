@@ -1,0 +1,79 @@
+pip install virtualenv
+pip install django
+django-admin startproject myfirstpro
+
+cd myfirstpro
+
+
+python manage.py startapp Default
+run
+py  manage.py runserver
+  
+create templates model and static folders in main project folder
+ 
+templates folder contain all html files
+
+static folders contain all images css and javascript files
+
+model folder contain AI machine learning train  model in form of pickle
+
+
+create urls file in Default application
+
+
+add urls file into main project urls file like this 
+
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('Default.urls'))   //// like this 
+]
+
+
+go to project setting file and add some points in that
+
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'Default'    /// add application name here 
+]
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': ['templates'],  //// add this here 
+        'APP_DIRS': True,
+}
+
+
+
+STATIC_URL = 'static/'
+
+add this line belwo to the static url line
+
+STATICFILES_DIRS=[os.path.join(BASE_DIR,'static')]
+
+
+run  command on terminal
+
+pip install scikit-learn
+ in django project too
+
+///// COLLAB----------------
+pip install scikit-learn
+import pickle
+
+with open('pizza_price_model.pkl', 'wb') as f:
+    pickle.dump(model, f)
+
+print("Model saved as pizza_price_model.pkl")
+
+
+
+pip install scikit-learn
+ in django project too

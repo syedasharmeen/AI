@@ -1,0 +1,74 @@
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import Pipeline
+from sklearn.ensemble import RandomForestClassifier
+
+# Sample Dataset
+data = {
+    'Age': [25, 30, 35, None, 40],
+    'Salary': [50000, 54000, None, 58000, 60000],
+    'Gender': ['Male', 'Female', 'Female', None, 'Male'],
+    'Purchased': ['No', 'Yes', 'No', 'Yes', 'No']
+}
+
+# Creating DataFrame
+df = pd.DataFrame(data)
+
+# Features and Target
+X = df.drop('Purchased', axis=1)  # Independent Variables
+y = df['Purchased']  # Target Variable
+
+# Train-Test Split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Column Categorization
+numeric_features = ['Age', 'Salary']
+categorical_features = ['Gender']
+
+# Numeric Preprocessing (Handling missing values + Scaling)
+numeric_transformer = Pipeline(steps=[
+    ('imputer', SimpleImputer(strategy='mean')),  # Fill missing numeric values with mean
+    ('scaler', StandardScaler())                 # Scale numeric data
+])
+
+# Categorical Preprocessing (Handling missing values + Encoding)
+categorical_transformer = Pipeline(steps=[
+    ('imputer', SimpleImputer(strategy='most_frequent')),  # Fill missing categorical values with most frequent value
+    ('encoder', OneHotEncoder())                           # One-hot encode categorical data
+])
+
+# Combine Preprocessing for Numeric and Categorical Columns
+preprocessor = ColumnTransformer(
+    transformers=[
+        ('num', numeric_transformer, numeric_features),
+        ('cat', categorical_transformer, categorical_features)
+    ])
+
+# Final Pipeline (Preprocessing + Model)
+clf = Pipeline(steps=[
+    ('preprocessor', preprocessor),              # Data preprocessing
+    ('classifier', RandomForestClassifier())     # Random Forest Classifier
+])
+
+# Fit the Model
+clf.fit(X_train, y_train)
+
+# Predictions
+y_pred = clf.predict(X_test)
+
+# Results
+print("Predicted Labels:", y_pred)
+
+
+
+pd.DataFrame() - Create DataFrame from data
+train_test_split() - Split data into training and testing sets
+SimpleImputer() - Handle missing values by imputation
+StandardScaler() - Standardize the dataset
+OneHotEncoder() - Encode categorical variables to numeric
+ColumnTransformer() - Apply different transformations to columns
+Pipeline() - Chain multiple transformations and models
+RandomForestClassifier() - Classifier that uses multiple decision trees for predictions

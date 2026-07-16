@@ -1,0 +1,19 @@
+pip install djongo
+pip install pymongo
+
+pip install dns
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'djongo',
+        'NAME': 'your_database_name',  # Apne database ka naam yahan likhein
+        'ENFORCE_SCHEMA': False,
+        'CLIENT': {
+            'host': 'mongodb+srv://sajidasharmeen:aptech123+@cluster0.lk4lcwm.mongodb.net/',
+        }
+    }
+}
+python manage.py makemigrations
+python manage.py migrate
+
+py manage.py createsuperuser

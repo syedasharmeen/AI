@@ -1,0 +1,306 @@
+
+/////////////////////////////////////  steps and example in linear regression---------------------------------
+step 1 import pandas as pd
+
+
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+
+step 2 load the dataset 
+
+# Load the dataset
+df = pd.read_csv('your_dataset.csv')
+print(df.head())  # Display the first few rows of the dataset
+
+
+step 3   Select Features and Target
+
+Choose the feature columns (X) and the target column (y) based on your dataset.
+
+Example:
+X = df[['feature1', 'feature2']]  # Replace with your dataset's feature columns
+y = df['target']  # Replace with your target column
+
+step 4 Split the Dataset into Training and Testing Sets
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+
+step 5  Train the Linear Regression Model
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+step 6 Evaluate the Model on Testing Data
+
+y_pred = model.predict(X_test)
+mse = mean_squared_error(y_test, y_pred)
+r2 = r2_score(y_test, y_pred)
+print("Mean Squared Error (MSE):", mse)
+print("R² Score:", r2)
+
+step 7 Make Predictions on New Data
+
+new_data = [[value1, value2]]  # Replace with your input values
+prediction = model.predict(new_data)
+print("Predicted Value:", prediction[0])
+ 
+ 
+--------------------------------------example 1--------------------------
+
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+
+# Example dataset
+data = {
+    'size_in_inches': [8, 10, 12, 14, 16],  # Pizza size in inches
+    'price': [5, 7, 10, 13, 17]            # Price in dollars
+}
+
+# Converting data to DataFrame
+df = pd.DataFrame(data)
+
+# Features (size_in_inches) and target (price)
+X = df[['size_in_inches']]  # Independent variable
+y = df['price']             # Dependent variable
+
+# Create and train the model
+model = LinearRegression()
+model.fit(X, y)
+
+# Predict price for a 12-inch pizza
+
+predicted_price = model.predict([[12]])
+print("Predicted Price for a 12-inch pizza:", predicted_price[0])
+
+//////////////////////// user input//////////////////////////////////
+
+
+
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+
+# Example dataset
+data = {
+    'size_in_inches': [8, 10, 12, 14, 16],  # Pizza size in inches
+    'price': [5, 7, 10, 13, 17]            # Price in dollars
+}
+
+# Converting data to DataFrame
+df = pd.DataFrame(data)
+
+# Features (size_in_inches) and target (price)
+X = df[['size_in_inches']]  # Independent variable
+y = df['price']             # Dependent variable
+
+# Create and train the model
+model = LinearRegression()
+model.fit(X, y)
+
+# User input for pizza size
+try:
+    user_input = float(input("Enter the pizza size in inches: "))
+    predicted_price = model.predict([[user_input]])  # Predict price for user-provided size
+    print(f"Predicted Price for a {user_input}-inch pizza: ${predicted_price[0]:.2f}")
+except ValueError:
+    print("Invalid input! Please enter a numeric value.")
+except Exception as e:
+    print(f"An error occurred: {e}")
+
+----------------------------------------example 2-----------------------------
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+
+# Example Dataset
+data = {
+    'size_in_inches': [8, 10, 12, 14, 16],
+    'toppings': [1, 2, 2, 3, 4],
+    'price': [5, 7, 10, 13, 17]
+}
+
+df = pd.DataFrame(data)
+
+# Step 3: Features and Target
+X = df[['size_in_inches', 'toppings']]
+y = df['price']
+
+# Step 4: Train-Test Split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Step 5: Train the Model
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# Step 6: Evaluate the Model
+
+y_pred = model.predict(X_test)
+
+
+
+mse = mean_squared_error(y_test, y_pred)
+
+
+r2 = r2_score(y_test, y_pred)
+
+print("Mean Squared Error (MSE):", mse)
+print("R² Score:", r2)
+
+# Step 7: Make Prediction
+
+new_data = [[12, 3]]  # Size: 12 inches, Toppings: 3
+prediction = model.predict(new_data)
+
+
+
+print("Predicted Price for a 12-inch pizza with 3 toppings:", prediction[0])
+
+------------------------------ example house price prediction ------------------
+
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+from sklearn.impute import KNNImputer
+
+# Load the dataset
+df = pd.read_csv('/content/data.csv')
+
+# Step 1: Data Exploration
+print("First 10 Rows:")
+print(df.head(10))
+
+print("\nDataset Info:")
+print(df.info())
+
+print("\nLast 20 Rows:")
+print(df.tail(20))
+
+print("\nDataset Shape (Rows, Columns):", df.shape)
+
+# Missing values check
+print("\nMissing Values per Column:")
+print(df.isnull().sum())
+
+# Percentage of missing values
+missing_percentage = df.isnull().sum() / df.shape[0] * 100
+print("\nMissing Percentage per Column:")
+print(missing_percentage)
+
+# Duplicates check
+print("\nNumber of Duplicate Rows:", df.duplicated().sum())
+
+# Value counts for categorical columns
+for col in df.select_dtypes(include='object').columns:
+    print(f"\nColumn: {col}")
+    print(df[col].value_counts())
+    print("*" * 40)
+
+# Summary statistics
+print("\nNumerical Summary Statistics:")
+print(df.describe().T)
+
+print("\nCategorical Summary Statistics:")
+print(df.describe(include="object"))
+
+# Warnings filter
+import warnings
+warnings.filterwarnings('ignore')
+
+# Visualizing numerical columns (histograms and boxplots)
+for col in df.select_dtypes(include="number").columns:
+    sns.histplot(data=df, x=col)
+    plt.title(f"Histogram of {col}")
+    plt.show()
+
+for col in df.select_dtypes(include="number").columns:
+    sns.boxplot(data=df, x=col)
+    plt.title(f"Boxplot of {col}")
+    plt.show()
+
+# Correlation heatmap
+corr_matrix = df.select_dtypes(include="number").corr()
+plt.figure(figsize=(15, 15))
+sns.heatmap(data=corr_matrix, annot=True)
+plt.title("Correlation Heatmap")
+plt.show()
+
+# Step 2: Handling Missing Data
+# Fill missing values using median or mode
+for col in ["Eh1", "eh2"]:
+    if col in df.columns:
+        df[col].fillna(df[col].median(), inplace=True)
+
+# Imputation using KNN for numerical columns
+imputer = KNNImputer()
+for col in df.select_dtypes(include="number").columns:
+    df[[col]] = imputer.fit_transform(df[[col]])
+
+# Step 3: Outlier Treatment
+def whisker_bounds(col):
+    q1, q3 = np.percentile(col, [25, 75])
+    iqr = q3 - q1
+    lower_bound = q1 - 1.5 * iqr
+    upper_bound = q3 + 1.5 * iqr
+    return lower_bound, upper_bound
+
+# Apply outlier treatment
+for col in df.select_dtypes(include="number").columns:
+    lower, upper = whisker_bounds(df[col])
+    df[col] = np.clip(df[col], lower, upper)
+
+# Step 4: Encoding Categorical Variables
+df = pd.get_dummies(data=df, columns=['street', 'city', 'statezip', 'country'], drop_first=True)
+
+# Step 5: Linear Regression (Price Prediction)
+# Define features and target
+X = df[['yr_built', 'yr_renovated']]
+y = df['price']
+
+# Split data into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Train Linear Regression model
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# Predict on test set
+y_pred = model.predict(X_test)
+
+# Model evaluation
+mse = mean_squared_error(y_test, y_pred)
+r2 = r2_score(y_test, y_pred)
+
+print("\nModel Evaluation:")
+print("Mean Squared Error (MSE):", mse)
+print("R² Score:", r2)
+
+# Display coefficients
+coefficients = pd.DataFrame({
+    'Feature': X.columns,
+    'Coefficient': model.coef_
+}).sort_values(by='Coefficient', ascending=False)
+
+print("\nFeature Importance:")
+print(coefficients)
+
+# Example prediction
+example_data = [[2005, 2015]]  # Example: Year Built 2005, Year Renovated 2015
+predicted_price = model.predict(example_data)
+print(f"\nPredicted Price for Year Built 2005 and Year Renovated 2015: ${predicted_price[0]:.2f}")
+
+
+
+
+
+
+
+

@@ -1,0 +1,81 @@
+from sklearn.naive_bayes import CategoricalNB
+from sklearn.preprocessing import LabelEncoder
+import numpy as np
+
+# Dataset
+data = [
+    ['Sunny', 'Hot', 'No'],
+    ['Sunny', 'Hot', 'No'],
+    ['Overcast', 'Hot', 'Yes'],
+    ['Rainy', 'Mild', 'Yes'],
+    ['Rainy', 'Cool', 'Yes'],
+    ['Rainy', 'Cool', 'No'],
+    ['Overcast', 'Cool', 'Yes'],
+    ['Sunny', 'Mild', 'No'],
+    ['Sunny', 'Cool', 'Yes'],
+    ['Rainy', 'Mild', 'Yes'],
+    ['Sunny', 'Mild', 'Yes'],
+    ['Overcast', 'Mild', 'Yes'],
+    ['Overcast', 'Hot', 'Yes'],
+    ['Rainy', 'Mild', 'No'],
+]
+
+# Encode categorical data
+le_weather = LabelEncoder()
+le_temp = LabelEncoder()
+le_play = LabelEncoder()
+
+weather = le_weather.fit_transform([row[0] for row in data])
+temperature = le_temp.fit_transform([row[1] for row in data])
+play = le_play.fit_transform([row[2] for row in data])
+
+X = np.array(list(zip(weather, temperature)))
+y = np.array(play)
+
+# Naive Bayes Model
+model = CategoricalNB()
+model.fit(X, y)
+
+# Predict for Sunny, Cool
+input_data = np.array([[le_weather.transform(['Sunny'])[0], le_temp.transform(['Cool'])[0]]])
+prediction = model.predict(input_data)
+
+print("Prediction:", le_play.inverse_transform(prediction))  # Output: ['Yes']
+
+
+-----------------example2-------------------------
+
+from sklearn.naive_bayes import GaussianNB
+
+# Dataset
+# Weather: Sunny=0, Overcast=1, Rainy=2
+# Temperature: Hot=0, Mild=1, Cool=2
+# Play Outside: No=0, Yes=1
+data = [
+    [0, 0],  # Sunny, Hot
+    [0, 2],  # Sunny, Cool
+    [1, 2],  # Overcast, Cool
+    [2, 1],  # Rainy, Mild
+    [2, 2],  # Rainy, Cool
+]
+
+labels = [0, 1, 1, 1, 0]  # Play Outside: [No, Yes, Yes, Yes, No]
+
+# Train Naive Bayes Classifier
+model = GaussianNB()
+model.fit(data, labels)
+
+# User Input
+print("Enter Weather (Sunny=0, Overcast=1, Rainy=2): ")
+weather = int(input())  # e.g., Sunny=0
+print("Enter Temperature (Hot=0, Mild=1, Cool=2): ")
+temperature = int(input())  # e.g., Cool=2
+
+# Predict
+prediction = model.predict([[weather, temperature]])
+
+# Output Result
+if prediction[0] == 1:
+    print("Prediction: Play Outside (Yes)")
+else:
+    print("Prediction: Don't Play Outside (No)")

@@ -1,0 +1,241 @@
+import numpy as np
+from sklearn.linear_model import LogisticRegression
+
+# Step 1: Prepare your dataset
+# Input features (Height, Weight)
+X = np.array([[170, 60], [180, 85], [160, 50], [175, 75], [165, 80]])
+
+# Target variable (1 = Overweight, 0 = Not Overweight)
+y = np.array([0, 1, 0, 0, 1])
+
+# Step 2: Train the Logistic Regression model
+model = LogisticRegression()
+
+# Fit the model to the data
+model.fit(X, y)
+
+# Step 3: Retrieve the learned coefficients (weights) and bias
+
+
+weights = model.coef_[0]  # Array of weights for each feature (height, weight)
+bias = model.intercept_[0]  # Bias term
+
+# Print the results
+print("Learned Weights:", weights)
+print("Learned Bias:", bias)
+
+
+--------------------------------------------- example 2-----------------------------------------------
+
+
+# Import libraries
+import numpy as np
+from sklearn.linear_model import LogisticRegression
+
+# Dataset (Height and Weight are features, Overweight is target)
+X = np.array([[5.0, 45], [5.5, 50], [5.6, 55], [5.8, 65], [6.0, 75], [6.2, 85]])  # Features
+y = np.array([0, 0, 0, 1, 1, 1])  # Overweight (Target)
+
+# Train the Logistic Regression model
+model = LogisticRegression()
+model.fit(X, y)  # Train the model on Height and Weight
+
+# New person's data
+new_person = np.array([[5.7, 60]])  # Height = 5.7, Weight = 60
+
+# Prediction (0 or 1)
+prediction = model.predict(new_person)
+
+# Probability of being overweight
+probability = model.predict_proba(new_person)
+
+print("Prediction (Overweight=1, Not Overweight=0):", prediction[0])
+print("Probability of being overweight:", probability[0][1])
+
+-----------------------------------example 2--------------------------------------------------------------
+
+# Import libraries
+import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+# Step 1: Load the dataset
+# Assuming the dataset is saved as 'titanic.csv'
+data = pd.read_csv("titanic.csv")
+
+# Step 2: Data Preprocessing
+# Keep only relevant columns for features and target
+# Features: ['Pclass', 'Sex', 'Age', 'SibSp', 'Parch', 'Fare']
+# Target: 'Survived'
+data = data[['Survived', 'Pclass', 'Sex', 'Age', 'SibSp', 'Parch', 'Fare']]
+
+# Handle missing values
+data['Age'].fillna(data['Age'].median(), inplace=True)
+
+# Convert categorical variable 'Sex' into numerical (0 for male, 1 for female)
+data['Sex'] = data['Sex'].map({'male': 0, 'female': 1})
+
+# Split features and target
+X = data[['Pclass', 'Sex', 'Age', 'SibSp', 'Parch', 'Fare']]
+y = data['Survived']
+
+# Step 3: Train-Test Split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Step 4: Feature Scaling (optional but recommended for models like Logistic Regression)
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+# Step 5: Train the Logistic Regression model
+model = LogisticRegression()
+model.fit(X_train, y_train)
+
+# Step 6: Evaluate the Model
+# Predictions on the test set
+y_pred = model.predict(X_test)
+
+# Print metrics
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print("Confusion Matrix:\n", confusion_matrix(y_test, y_pred))
+print("Classification Report:\n", classification_report(y_test, y_pred))
+
+# Step 7: Predict for a new passenger
+# Example passenger data: Pclass=2, Sex=female, Age=30, SibSp=0, Parch=0, Fare=10.5
+new_passenger = np.array([[2, 1, 30, 0, 0, 10.5]])  # Manually provide new passenger data
+
+# Scale the new passenger's data using the same scaler
+new_passenger_scaled = scaler.transform(new_passenger)
+
+# Prediction (Survived=1, Not Survived=0)
+prediction = model.predict(new_passenger_scaled)
+
+# Probability of survival
+probability = model.predict_proba(new_passenger_scaled)
+
+print("\nPrediction (Survived=1, Not Survived=0):", prediction[0])
+print("Probability of survival:", probability[0][1])
+
+----------------------------- example 3------------------------------------------------------
+# Import libraries
+import pandas as pd
+import numpy as np
+from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+# Step 1: Load the Train and Test datasets
+train_data = pd.read_csv("train.csv")
+test_data = pd.read_csv("test.csv")
+
+# Step 2: Data Preprocessing for Train Data
+# Select features and target
+# Features: ['Pclass', 'Sex', 'Age', 'SibSp', 'Parch', 'Fare']
+# Target: 'Survived'
+
+# Handle missing values in train data
+train_data['Age'].fillna(train_data['Age'].median(), inplace=True)
+train_data['Fare'].fillna(train_data['Fare'].median(), inplace=True)
+
+# Convert 'Sex' to numeric (0 = male, 1 = female)
+train_data['Sex'] = train_data['Sex'].map({'male': 0, 'female': 1})
+
+# Features (X) and target (y) in training data
+X_train = train_data[['Pclass', 'Sex', 'Age', 'SibSp', 'Parch', 'Fare']]
+y_train = train_data['Survived']
+
+# Step 3: Data Preprocessing for Test Data
+# Handle missing values in test data
+test_data['Age'].fillna(test_data['Age'].median(), inplace=True)
+test_data['Fare'].fillna(test_data['Fare'].median(), inplace=True)
+
+# Convert 'Sex' to numeric (0 = male, 1 = female)
+test_data['Sex'] = test_data['Sex'].map({'male': 0, 'female': 1})
+
+# Features (X) in testing data (test data does not have 'Survived' column for prediction)
+X_test = test_data[['Pclass', 'Sex', 'Age', 'SibSp', 'Parch', 'Fare']]
+
+# Step 4: Feature Scaling
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+
+# Step 5: Train the Logistic Regression model
+model = LogisticRegression()
+model.fit(X_train_scaled, y_train)
+
+# Step 6: Make Predictions on Test Data
+predictions = model.predict(X_test_scaled)
+
+# (Optional) If you want probabilities for each passenger's survival:
+probabilities = model.predict_proba(X_test_scaled)
+
+# Display results
+test_data['Survived'] = predictions  # Add predictions to the test dataset
+print(test_data[['Pclass', 'Sex', 'Age', 'SibSp', 'Parch', 'Fare', 'Survived']].head())
+
+# Step 7: Save the Predictions
+# Save the test dataset with predictions into a new CSV file
+test_data.to_csv("test_with_predictions.csv", index=False)
+
+# (Optional) Evaluate the model using train data (if labels are available for train)
+y_train_pred = model.predict(X_train_scaled)
+print("\nModel Evaluation on Train Data:")
+print("Accuracy:", accuracy_score(y_train, y_train_pred))
+print("Confusion Matrix:\n", confusion_matrix(y_train, y_train_pred))
+print("Classification Report:\n", classification_report(y_train, y_train_pred))
+
+------------------------------- example 4------------------------------------------
+# Import required libraries
+import numpy as np
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+
+# Load the dataset
+data = pd.read_csv('heart_disease.csv')  # Replace 'heart_disease.csv' with the actual path to your file
+
+# Display the first few rows of the data (optional)
+print("Dataset Sample:")
+print(data.head())
+
+# Split features (X) and target (y)
+# Assuming the last column is the target (presence of heart disease), and the rest are features.
+X = data.iloc[:, :-1]  # All columns except the last one (features)
+y = data.iloc[:, -1]   # Last column (target: heart disease presence)
+
+# Split the data into training and testing sets (80% train, 20% test)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Train a Logistic Regression model
+model = LogisticRegression(max_iter=1000, solver='liblinear')  # Ensure convergence with increased iterations
+model.fit(X_train, y_train)
+
+# Predict on test data
+y_pred = model.predict(X_test)
+y_pred_proba = model.predict_proba(X_test)[:, 1]  # Probability of predicting '1' (Heart Disease)
+
+# Evaluate the model
+print("\nModel Evaluation:")
+accuracy = accuracy_score(y_test, y_pred)
+print("Accuracy:", accuracy)
+
+print("\nClassification Report:")
+print(classification_report(y_test, y_pred))
+
+print("\nConfusion Matrix:")
+print(confusion_matrix(y_test, y_pred))
+
+# Predict for a new individual
+# Example: Replace the values below with actual feature values for a new patient
+new_person = np.array([[63, 1, 3, 145, 233, 1, 0, 150, 0, 2.3, 0, 0, 1]])  # Example input
+new_prediction = model.predict(new_person)
+new_probability = model.predict_proba(new_person)
+
+print("\nPrediction for New Person (Heart Disease=1, No Heart Disease=0):", new_prediction[0])
+print("Probability of having Heart Disease:", new_probability[0][1])
+

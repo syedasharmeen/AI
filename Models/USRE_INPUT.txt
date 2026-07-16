@@ -1,0 +1,8 @@
+import pickle
+data1 = int(input("year built: "))
+data2 = int(input("year renovated"))
+example_data = [[data1,data2]]  # Example: Year Built 2005, Year Renovated 2015
+predicted_price = model.predict(example_data)
+print(f"\nPredicted Price for Year Built 2005 and Year Renovated 2015: ${predicted_price[0]:.2f}")
+
+

@@ -1,0 +1,63 @@
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import Pipeline
+
+# Example data
+data = {'Age': [25, 30, 35, None, 40],
+        'Salary': [50000, 60000, None, 80000, 100000],
+        'Gender': ['Male', 'Female', 'Female', 'Male', 'Male'],
+        'Purchased': ['Yes', 'No', 'Yes', 'No', 'Yes']}
+
+df = pd.DataFrame(data)
+
+# Define features (X) and target (y)
+X = df.drop('Purchased', axis=1)  # Features (excluding the target column)
+y = df['Purchased']  # Target variable
+
+# Split data into train and test sets
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Define preprocessing for numeric and categorical columns
+numeric_features = ['Age', 'Salary']
+categorical_features = ['Gender']
+
+# Create a column transformer with:
+# - SimpleImputer for missing values
+# - StandardScaler for numeric features
+# - OneHotEncoder for categorical features
+preprocessor = ColumnTransformer(
+    transformers=[
+        ('num', Pipeline([
+            ('imputer', SimpleImputer(strategy='mean')),  # Impute missing values with mean
+            ('scaler', StandardScaler())  # Standardize the numeric features
+        ]), numeric_features),
+        
+        ('cat', Pipeline([
+            ('imputer', SimpleImputer(strategy='most_frequent')),  # Impute missing categorical values
+            ('encoder', OneHotEncoder())  # One-hot encode categorical features
+        ]), categorical_features)
+    ])
+transformed_data = preprocessor.fit_transform(X)
+print(transformed_data)
+transformed_df = pd.DataFrame(transformed_data, columns=['Age_scaled','Salary_scaled','Gender_Male','Gender_Female'])
+print(transformed_df)
+
+
+
+
+
+
+The negative values don't mean there's an issue with the data. They simply indicate that the corresponding value is below the mean. Standardization is particularly useful for machine learning models like:
+
+Logistic Regression
+Support Vector Machines
+Neural Networks
+These models are sensitive to the scale of features, and standardization ensures that features with larger numeric ranges don't dominate others during training.
+
+If You Don’t Want Negative Values
+If you prefer non-negative values, you can:
+
+Use MinMaxScaler instead of StandardScaler. This scales values to a fixed range (e.g., 0 to 1).

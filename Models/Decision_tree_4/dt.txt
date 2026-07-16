@@ -1,0 +1,263 @@
+
+1. Regression Example
+We will predict the Price of a house based on its Size and Rooms using a Decision Tree Regressor.
+
+-------------------------------------example 1-----------------------------------
+
+import pandas as pd
+from sklearn.tree import DecisionTreeRegressor
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_squared_error
+
+# Dataset
+data = {
+    "Size": [800, 1200, 1800, 2500, 3000],
+    "Rooms": [2, 3, 4, 5, 5],
+    "Price": [150000, 200000, 300000, 400000, 500000]
+}
+df = pd.DataFrame(data)
+
+# Features and Target
+X = df[["Size", "Rooms"]]  # Features
+y = df["Price"]            # Target
+
+# Train-Test Split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Train Decision Tree Regressor
+regressor = DecisionTreeRegressor(max_depth=3, random_state=42)
+regressor.fit(X_train, y_train)
+
+# Predict and Evaluate
+y_pred = regressor.predict(X_test)
+mse = mean_squared_error(y_test, y_pred)
+
+print("Regression Example:")
+print("Mean Squared Error:", mse)
+
+# Predict for a new house
+new_house = [[2000, 4]]  # Size = 2000, Rooms = 4
+predicted_price = regressor.predict(new_house)
+print("Predicted Price for the new house:", predicted_price)
+
+
+------------------------ example 2-----------------------------
+2. Classification Example
+We will predict whether a house is Affordable (Yes/No) based on its Size and Rooms using a Decision Tree Classifier.
+
+
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+
+# Dataset
+data = {
+    "Size": [800, 1200, 1800, 2500, 3000],
+    "Rooms": [2, 3, 4, 5, 5],
+    "Affordable": ["Yes", "Yes", "No", "No", "No"]
+}
+df = pd.DataFrame(data)
+
+# Features and Target
+X = df[["Size", "Rooms"]]        # Features
+y = df["Affordable"]             # Target (Classification)
+
+# Train-Test Split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Train Decision Tree Classifier
+classifier = DecisionTreeClassifier(max_depth=3, random_state=42)
+classifier.fit(X_train, y_train)
+
+# Predict and Evaluate
+y_pred = classifier.predict(X_test)
+accuracy = accuracy_score(y_test, y_pred)
+
+print("\nClassification Example:")
+print("Accuracy:", accuracy)
+
+# Predict for a new house
+new_house = [[2000, 4]]  # Size = 2000, Rooms = 4
+predicted_affordable = classifier.predict(new_house)
+print("Is the new house affordable?:", predicted_affordable)
+
+
+------------------------------------------------------Visualization Code:-------------------------------------------------
+from sklearn.tree import plot_tree
+import matplotlib.pyplot as plt
+
+# Regression Tree Visualization
+plt.figure(figsize=(10, 6))
+plot_tree(regressor, feature_names=["Size", "Rooms"], filled=True)
+plt.title("Decision Tree for Regression")
+plt.show()
+
+# Classification Tree Visualization
+plt.figure(figsize=(10, 6))
+plot_tree(classifier, feature_names=["Size", "Rooms"], class_names=["No", "Yes"], filled=True)
+plt.title("Decision Tree for Classification")
+plt.show()
+
+
+-------------------------------- example 4----------------------------
+
+# Import necessary libraries
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeRegressor
+from sklearn.metrics import mean_squared_error
+import matplotlib.pyplot as plt
+
+# Step 1: Load the Dataset
+# Download the dataset from Kaggle and place it in your working directory
+data = pd.read_csv("StudentsPerformance.csv")
+
+# Step 2: Preview the Dataset
+print("First 5 rows of the dataset:")
+print(data.head())
+
+# Step 3: Select Features and Target
+# We are predicting 'math score' using 'reading score' and 'writing score'
+X = data[['reading score', 'writing score']]  # Input features
+y = data['math score']                        # Target variable
+
+# Step 4: Split Data into Training and Testing Sets
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Step 5: Train the Decision Tree Regressor
+# Create the Decision Tree Regressor model
+regressor = DecisionTreeRegressor(max_depth=4, random_state=42)
+regressor.fit(X_train, y_train)
+
+# Step 6: Make Predictions
+y_pred = regressor.predict(X_test)
+
+# Step 7: Evaluate the Model
+# Calculate Mean Squared Error (MSE)
+mse = mean_squared_error(y_test, y_pred)
+print(f"\nMean Squared Error: {mse:.2f}")
+
+# Step 8: Visualize the Results
+# Scatter plot of actual vs predicted math scores
+plt.figure(figsize=(8, 6))
+plt.scatter(y_test, y_pred, alpha=0.6, color='blue')
+plt.plot([y_test.min(), y_test.max()], [y_test.min(), y_test.max()], 'r--', lw=2)
+plt.xlabel("Actual Math Scores")
+plt.ylabel("Predicted Math Scores")
+plt.title("Decision Tree Regression: Actual vs Predicted Math Scores")
+plt.show()
+
+-----------------------------------example Decision Tree Classification------------------------------
+
+# Step 1: Import necessary libraries
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier, plot_tree
+from sklearn.metrics import accuracy_score, classification_report
+import matplotlib.pyplot as plt
+
+# Step 2: Load the Titanic dataset
+# Download the dataset from Kaggle and place it in your working directory
+data = pd.read_csv("train.csv")
+
+# Preview the dataset
+print("First 5 rows of the dataset:")
+print(data.head())
+
+# Step 3: Preprocess the data
+# Select relevant features and the target variable
+features = ['Pclass', 'Sex', 'Age', 'SibSp', 'Parch']
+target = 'Survived'
+
+# Fill missing Age values with the median
+data['Age'] = data['Age'].fillna(data['Age'].median())
+
+# Convert 'Sex' to numeric (male=0, female=1)
+data['Sex'] = data['Sex'].map({'male': 0, 'female': 1})
+
+# Select features and target
+X = data[features]
+y = data[target]
+
+# Step 4: Split the data into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Step 5: Train the Decision Tree Classifier
+classifier = DecisionTreeClassifier(max_depth=4, random_state=42)
+classifier.fit(X_train, y_train)
+
+# Step 6: Make Predictions
+y_pred = classifier.predict(X_test)
+
+# Step 7: Evaluate the Model
+accuracy = accuracy_score(y_test, y_pred)
+print(f"\nAccuracy: {accuracy:.2f}")
+print("\nClassification Report:")
+print(classification_report(y_test, y_pred))
+
+# Step 8: Visualize the Decision Tree
+plt.figure(figsize=(12, 8))
+plot_tree(classifier, feature_names=features, class_names=['Not Survived', 'Survived'], filled=True)
+plt.title("Decision Tree for Titanic Survival")
+plt.show()
+---------------------------Dataset: Medical Cost Personal Dataset---------------------
+
+# Import necessary libraries
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeRegressor, plot_tree
+from sklearn.metrics import mean_squared_error, r2_score
+import matplotlib.pyplot as plt
+
+# Step 1: Load the Dataset
+# Download the dataset from Kaggle and place it in your working directory
+data = pd.read_csv("insurance.csv")
+
+# Preview the dataset
+print("First 5 rows of the dataset:")
+print(data.head())
+
+# Step 2: Preprocess the Data
+# Convert categorical features to numeric
+data['smoker'] = data['smoker'].map({'yes': 1, 'no': 0})  # Convert 'smoker' to binary
+data['sex'] = data['sex'].map({'male': 0, 'female': 1})    # Convert 'sex' to binary
+data = pd.get_dummies(data, columns=['region'], drop_first=True)  # One-hot encode 'region'
+
+# Step 3: Select Features and Target
+# Predicting 'charges' using all other columns
+X = data.drop('charges', axis=1)  # Features
+y = data['charges']               # Target variable
+
+# Step 4: Split Data into Training and Testing Sets
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Step 5: Train the Decision Tree Regressor
+regressor = DecisionTreeRegressor(max_depth=4, random_state=42)
+regressor.fit(X_train, y_train)
+
+# Step 6: Make Predictions
+y_pred = regressor.predict(X_test)
+
+# Step 7: Evaluate the Model
+# Calculate Mean Squared Error and R-squared score
+mse = mean_squared_error(y_test, y_pred)
+r2 = r2_score(y_test, y_pred)
+print(f"\nMean Squared Error: {mse:.2f}")
+print(f"R-squared Score: {r2:.2f}")
+
+# Step 8: Visualize the Decision Tree
+plt.figure(figsize=(16, 10))
+plot_tree(regressor, feature_names=X.columns, filled=True, rounded=True)
+plt.title("Decision Tree for Medical Insurance Charges Prediction")
+plt.show()
+
+# Step 9: Visualize Actual vs Predicted Values
+plt.figure(figsize=(8, 6))
+plt.scatter(y_test, y_pred, alpha=0.7, color='blue')
+plt.plot([y_test.min(), y_test.max()], [y_test.min(), y_test.max()], 'r--', lw=2)
+plt.xlabel("Actual Charges")
+plt.ylabel("Predicted Charges")
+plt.title("Actual vs Predicted Insurance Charges")
+plt.show()
+
+
+

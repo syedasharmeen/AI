@@ -1,0 +1,31 @@
+# pip install pytesseract
+# pip install pillow
+# pip install opencv-python
+# https://github.com/UB-Mannheim/tesseract/wiki.
+
+import pytesseract
+from PIL import Image
+
+image = Image.open('sample.jpg')
+
+pytesseract.pytesseract.tesseract_cmd = r'C:\Program Files\Tesseract-OCR\tesseract.exe'
+
+text = pytesseract.image_to_string(image)
+
+print(text)
+
+
+
+
+#--------------------------------------------
+
+
+# from PIL import Image
+# import pytesseract
+# import numpy as np
+#
+# filename='img.jpg'
+# img1=np.array(Image.open(filename))
+# pytesseract.pytesseract.tesseract_cmd = r'C:\Users\asp\AppData\Local\Programs\Tesseract-OCR\tesseract.exe'
+# text=pytesseract.image_to_string(img1)
+# print(text)

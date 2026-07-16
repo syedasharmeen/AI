@@ -1,0 +1,16 @@
+pip install virtualenv
+
+pip install django
+
+django-admin startproject myfirstpro
+
+cd myfirstpro
+
+py  manage.py runserver
+
+
+
+python manage.py startapp Default
+
+run
+py  manage.py runserver

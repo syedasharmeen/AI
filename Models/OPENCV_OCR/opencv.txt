@@ -1,0 +1,15 @@
+import cv2
+image = cv2.imread('abc.PNG')
+
+cv2.imshow('Orignal',image)
+
+gray=cv2.cvtColor(image,cv2.COLOR_BGR2GRAY)
+
+
+edges=cv2.Canny(gray,30,40)
+
+edges_high_thresh=cv2.Canny(gray,90,200)
+cv2.imshow('Edges',edges)
+cv2.imshow('Edges_High',edges_high_thresh)
+cv2.waitKey(0)
+cv2.destroyAllWindows()

@@ -1,0 +1,124 @@
+from sklearn.neighbors import KNeighborsClassifier
+import numpy as np
+
+# Dataset: Height, Weight, and Gender (0 for Female, 1 for Male)
+X = np.array([[62, 120], [70, 155], [64, 130], [72, 160]])  # Features
+y = np.array([0, 1, 0, 1])  # Labels (0 = Female, 1 = Male)
+
+# New data point
+new_person = np.array([[65, 140]])
+
+# KNN model with k=3
+knn = KNeighborsClassifier(n_neighbors=3)
+knn.fit(X, y)  # Train the model
+
+# Predict gender for the new person
+predicted_gender = knn.predict(new_person)
+print("Predicted Gender:", "Male" if predicted_gender[0] == 1 else "Female")
+
+--------------------------------------example 2-------------------------------
+# Import necessary modules 
+from sklearn.neighbors import KNeighborsClassifier 
+from sklearn.model_selection import train_test_split 
+from sklearn.datasets import load_iris 
+
+# Loading data 
+irisData = load_iris() 
+
+# Create feature and target arrays 
+X = irisData.data 
+y = irisData.target 
+
+# Split into training and test set 
+X_train, X_test, y_train, y_test = train_test_split( 
+			X, y, test_size = 0.2, random_state=42) 
+
+knn = KNeighborsClassifier(n_neighbors=7) 
+
+knn.fit(X_train, y_train) 
+
+# Predict on dataset which model has not seen before 
+print(knn.predict(X_test)) 
+
+-----------------------------example 3--------------------------------
+
+# importing libraries  
+import numpy as nm  
+import matplotlib.pyplot as mtp  
+import pandas as pd  
+  
+#importing datasets  
+data_set= pd.read_csv('user_data.csv')  
+  
+#Extracting Independent and dependent Variable  
+x= data_set.iloc[:, [2,3]].values  
+y= data_set.iloc[:, 4].values  
+  
+# Splitting the dataset into training and test set.  
+from sklearn.model_selection import train_test_split  
+x_train, x_test, y_train, y_test= train_test_split(x, y, test_size= 0.25, random_state=0)  
+  
+#feature Scaling  
+from sklearn.preprocessing import StandardScaler    
+st_x= StandardScaler()    
+x_train= st_x.fit_transform(x_train)    
+x_test= st_x.transform(x_test)  
+#Fitting K-NN classifier to the training set  
+from sklearn.neighbors import KNeighborsClassifier  
+classifier= KNeighborsClassifier(n_neighbors=5, metric='minkowski', p=2 )  
+classifier.fit(x_train, y_train)  
+#
+Predicting the test set result  
+
+y_pred= classifier.predict(x_test)  
+
+
+#Creating the Confusion matrix  
+
+
+
+    from sklearn.metrics import confusion_matrix  
+    cm= confusion_matrix(y_test, y_pred)  
+
+
+
+-------------------------------------------- example ------------------------------------------
+# Import necessary modules 
+from sklearn.neighbors import KNeighborsClassifier 
+from sklearn.model_selection import train_test_split 
+from sklearn.datasets import load_iris 
+import numpy as np 
+import matplotlib.pyplot as plt 
+
+irisData = load_iris() 
+
+# Create feature and target arrays 
+X = irisData.data 
+y = irisData.target 
+
+# Split into training and test set 
+X_train, X_test, y_train, y_test = train_test_split( 
+			X, y, test_size = 0.2, random_state=42) 
+
+neighbors = np.arange(1, 9) 
+train_accuracy = np.empty(len(neighbors)) 
+test_accuracy = np.empty(len(neighbors)) 
+
+# Loop over K values 
+for i, k in enumerate(neighbors): 
+	knn = KNeighborsClassifier(n_neighbors=k) 
+	knn.fit(X_train, y_train) 
+	
+	# Compute training and test data accuracy 
+	train_accuracy[i] = knn.score(X_train, y_train) 
+	test_accuracy[i] = knn.score(X_test, y_test) 
+
+# Generate plot 
+plt.plot(neighbors, test_accuracy, label = 'Testing dataset Accuracy') 
+plt.plot(neighbors, train_accuracy, label = 'Training dataset Accuracy') 
+
+plt.legend() 
+plt.xlabel('n_neighbors') 
+plt.ylabel('Accuracy') 
+plt.show() 
+

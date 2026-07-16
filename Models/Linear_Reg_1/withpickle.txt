@@ -1,0 +1,9 @@
+import pickle
+
+# Load model
+with open("pizza_model.pkl", "rb") as file:
+    loaded_model = pickle.load(file)
+
+# Prediction
+result = loaded_model.predict([[1200]])
+print("Predicted Price (Loaded Model):", result[0])

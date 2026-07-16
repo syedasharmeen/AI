@@ -1,0 +1,77 @@
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import Pipeline
+
+# Example dataset
+data = {
+    'date': ['2022-01-01', '2023-05-15', '2022-10-12', None, '2024-03-08'],
+    'price': [450000, 550000, 650000, 700000, None],
+    'bedrooms': [3, 4, 2, None, 5],
+    'bathrooms': [2, 3, None, 4, 2],
+    'sqft_living': [1500, 2000, 1700, 1800, None],
+    'sqft_lot': [5000, 7000, 6000, None, 8000],
+    'floors': [2, 3, 1, None, 2],
+    'waterfront': [1, 0, 0, None, 1],
+    'view': [3, 2, 1, 4, None],
+    'condition': [4, 3, 2, 5, None],
+    'sqft_above': [1400, 1900, 1600, None, 1800],
+    'sqft_basement': [100, 100, 100, None, 200],
+    'yr_built': [1990, 1985, 2000, 2010, None],
+    'yr_renovated': [0, 2005, 2010, None, 0],
+    'street': ['1st St', '2nd St', '3rd St', '4th St', '5th St'],
+    'city': ['Seattle', 'Bellevue', 'Redmond', 'Seattle', None],
+    'statezip': ['WA 98101', 'WA 98004', 'WA 98052', None, 'WA 98109'],
+    'country': ['USA', 'USA', 'USA', 'USA', None]
+}
+file_path = "/content/data.csv"
+
+# CSV file read karen
+data = pd.read_csv(file_path)
+
+# Data preview
+print(data.head())
+df = pd.DataFrame(data)
+
+# Define features (X) and target (y)
+X = df.drop('price', axis=1)  # Features (excluding the target column `price`)
+y = df['price']  # Target variable
+
+# Split data into train and test sets
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Define numeric and categorical features
+numeric_features = [
+    'bedrooms', 'bathrooms', 'sqft_living', 'sqft_lot', 'floors', 
+    'sqft_above', 'sqft_basement', 'yr_built', 'yr_renovated'
+]
+categorical_features = ['date', 'waterfront', 'view', 'condition', 'street', 'city', 'statezip', 'country']
+
+# Create preprocessing pipelines for numeric and categorical data
+numeric_transformer = Pipeline(steps=[
+    ('imputer', SimpleImputer(strategy='mean')),  # Impute missing values with mean
+    ('scaler', StandardScaler())  # Standardize numeric features
+])
+
+categorical_transformer = Pipeline(steps=[
+    ('imputer', SimpleImputer(strategy='most_frequent')),  # Impute missing categorical values
+    ('encoder', OneHotEncoder(handle_unknown='ignore'))  # One-hot encode categorical features
+])
+
+# Combine the preprocessors into a column transformer
+preprocessor = ColumnTransformer(
+    transformers=[
+        ('num', numeric_transformer, numeric_features),  # Numeric preprocessing
+        ('cat', categorical_transformer, categorical_features)  # Categorical preprocessing
+    ]
+)
+
+# Apply preprocessing to the training data
+X_train_transformed = preprocessor.fit_transform(X_train)
+X_test_transformed = preprocessor.transform(X_test)
+
+# Output the preprocessed training and test data shapes
+print(f"Transformed X_train shape: {X_train_transformed.shape}")
+print(f"Transformed X_test shape: {X_test_transformed.shape}")

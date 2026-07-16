@@ -1,0 +1,69 @@
+import numpy as np
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import Pipeline
+from sklearn.ensemble import RandomForestClassifier
+
+# Sample Data
+data = {
+    'Age': [25, 30, 35, None, 40],
+    'Salary': [50000, 54000, None, 58000, 60000],
+    'Gender': ['Male', 'Female', 'Female', None, 'Male'],
+    'Purchased': ['No', 'Yes', 'No', 'Yes', 'No']
+}
+
+# Create DataFrame
+df = pd.DataFrame(data)
+
+# Show the original dataset
+print("Original DataFrame:")
+print(df)
+
+# Features (X) and Target (y)
+X = df.drop('Purchased', axis=1)  # Independent Variables (features)
+y = df['Purchased']  # Target Variable (label)
+
+# Split the data into training and testing sets (80% train, 20% test)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Define numeric and categorical features
+numeric_features = ['Age', 'Salary']
+categorical_features = ['Gender']
+
+# Step 1: Preprocessing Pipeline for Numeric Features
+numeric_transformer = Pipeline(steps=[
+    ('imputer', SimpleImputer(strategy='mean')),  # Replace missing values with mean
+    ('scaler', StandardScaler())                 # Scale numeric features
+])
+
+# Step 2: Preprocessing Pipeline for Categorical Features
+categorical_transformer = Pipeline(steps=[
+    ('imputer', SimpleImputer(strategy='most_frequent')),  # Replace missing values with most frequent
+    ('encoder', OneHotEncoder())                           # One-hot encode categorical features
+])
+
+# Step 3: Combine both preprocessors using ColumnTransformer
+preprocessor = ColumnTransformer(
+    transformers=[
+        ('num', numeric_transformer, numeric_features),
+        ('cat', categorical_transformer, categorical_features)
+    ])
+
+# Step 4: Create a Full Pipeline with RandomForest Classifier
+clf = Pipeline(steps=[
+    ('preprocessor', preprocessor),            # Data preprocessing
+    ('classifier', RandomForestClassifier())   # Classifier Model (RandomForest)
+])
+
+# Step 5: Fit the model on the training data
+clf.fit(X_train, y_train)
+
+# Step 6: Make predictions on the test set
+y_pred = clf.predict(X_test)
+
+# Step 7: Show Predictions
+print("\nPredicted Labels for Test Data:")
+print(y_pred)
